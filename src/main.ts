@@ -54,6 +54,7 @@ const lastCollection = new Map<string, number>();
 const music = new MusicEngine();
 const sceneElement = byId<HTMLDivElement>('scene');
 let world: IslandWorld;
+let productionWorker: Worker | null = null;
 
 function showToast(message: string): void {
   const toast = byId('toast');
@@ -223,6 +224,7 @@ function hatchEgg(): void {
   state.creatures.push(creature);
   state.egg = null;
   world.addCreature(creature);
+  productionWorker?.postMessage({ type: 'residents', count: state.creatures.length });
   music.sync(state.creatures);
   setSelected(creature.id);
   renderEgg();
@@ -290,6 +292,18 @@ async function boot(): Promise<void> {
   }
 
   selectedId = state.creatures[0]?.id ?? DEFAULT_SAVE.creatures[0].id;
+  try {
+    productionWorker = new Worker(new URL('./workers/production.worker.ts', import.meta.url), { type: 'module' });
+    productionWorker.addEventListener('message', (event: MessageEvent<{ type: string; amount: number }>) => {
+      if (event.data.type !== 'coins' || !Number.isFinite(event.data.amount)) return;
+      state.coins += event.data.amount;
+      renderUI();
+      persist();
+    });
+    productionWorker.postMessage({ type: 'residents', count: state.creatures.length });
+  } catch {
+    productionWorker = null;
+  }
   world = new IslandWorld(sceneElement, setSelected);
   for (const creature of state.creatures) world.addCreature(creature);
   for (const decoration of state.decorations) world.addDecoration(decoration);
@@ -379,6 +393,7 @@ async function boot(): Promise<void> {
 
   window.addEventListener('beforeunload', () => {
     music.stop();
+    productionWorker?.terminate();
     world.dispose();
   });
 }
