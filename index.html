@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#a9dff0" />
+    <meta name="description" content="Остров мелодий — оригинальная музыкальная игра с волшебными существами и 3D-островом." />
+    <title>Остров мелодий</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Остров мелодий">
+          <span class="brand-mark">♫</span>
+          <span><strong>Остров мелодий</strong><small>музыка оживает здесь</small></span>
+        </a>
+        <div class="resources">
+          <div class="resource"><span>✦</span><strong id="coins-value">125</strong><small>монеты</small></div>
+          <div class="resource food-resource"><span>🍓</span><strong id="food-value">28</strong><small>еда</small></div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="scene-card" aria-label="Игровой остров">
+          <div class="scene-heading">
+            <div><p class="eyebrow">ТВОЙ МИР</p><h1>Зелёный остров</h1></div>
+            <div class="scene-hint"><span class="hint-dot"></span> Коснись существа</div>
+          </div>
+          <div id="scene" class="scene">
+            <div class="scene-loading" id="scene-loading">
+              <span class="loading-orb">♫</span>
+              <strong>Пробуждаем остров...</strong>
+              <small>Готовим музыку и солнечный свет</small>
+            </div>
+          </div>
+          <div class="scene-controls">
+            <span>↔ Перетаскивай, чтобы повернуть</span>
+            <span>＋ / − Масштаб</span>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="welcome-card">
+            <div class="sun-icon">☀</div>
+            <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p>
+            <h2>Твоя мелодия начинается!</h2>
+            <p>У каждого существа свой голос. Посели их на острове и смешай звуки в одну песню.</p>
+            <button id="music-btn" class="primary-button wide-button"><span>♫</span> Включить музыку</button>
+            <div class="music-status"><span id="music-indicator" class="status-dot"></span><span id="music-status-text">Музыка выключена</span></div>
+          </section>
+
+          <section class="creature-card" id="creature-panel">
+            <div class="card-topline"><p class="eyebrow">ТВОЙ ЖИТЕЛЬ</p><span class="level-pill" id="creature-level">УР. 1</span></div>
+            <div class="creature-title-row">
+              <div class="creature-avatar" id="creature-avatar">♪</div>
+              <div><h2 id="creature-name">Бим</h2><p id="creature-kind">Звонкий голос</p></div>
+            </div>
+            <p class="creature-description" id="creature-description">Любит солнечные места и поёт короткие звонкие ноты.</p>
+            <div class="creature-actions">
+              <button id="feed-btn" class="action-button"><span>🍓</span><strong>Покормить</strong><small>−4 еды</small></button>
+              <button id="collect-btn" class="action-button"><span>✦</span><strong>Собрать</strong><small>монеты</small></button>
+            </div>
+            <button id="track-btn" class="subtle-button">♫ Выключить голос</button>
+          </section>
+
+          <section class="quick-actions">
+            <button id="breed-btn" class="quick-action"><span class="quick-icon egg-icon">🥚</span><span><strong>Выведение</strong><small>Открой новое существо</small></span><b>›</b></button>
+            <button id="shop-btn" class="quick-action"><span class="quick-icon shop-icon">🌼</span><span><strong>Украшения</strong><small>Сделай остров уютнее</small></span><b>›</b></button>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="footer-note">
+        <span>🌱</span> Маленькие ноты могут сложиться в большую песню.
+        <button id="save-indicator" class="save-indicator" type="button" title="Прогресс сохраняется автоматически">● Сохранено</button>
+      </footer>
+    </div>
+
+    <div id="shop-modal" class="modal" hidden>
+      <div class="modal-card">
+        <button class="modal-close" data-close="shop-modal" aria-label="Закрыть">×</button>
+        <p class="eyebrow">МАГАЗИН ОСТРОВА</p>
+        <h2>Добавь немного волшебства</h2>
+        <p class="modal-copy">Украшения появляются на свободных местах острова.</p>
+        <div class="shop-grid">
+          <button class="shop-item" data-item="flower" data-cost="35"><span>🌼</span><strong>Цветочная клумба</strong><small>35 монет</small></button>
+          <button class="shop-item" data-item="mushroom" data-cost="50"><span>🍄</span><strong>Светящийся гриб</strong><small>50 монет</small></button>
+          <button class="shop-item" data-item="lamp" data-cost="75"><span>🏮</span><strong>Сказочный фонарь</strong><small>75 монет</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="breed-modal" class="modal" hidden>
+      <div class="modal-card">
+        <button class="modal-close" data-close="breed-modal" aria-label="Закрыть">×</button>
+        <p class="eyebrow">МАЛЕНЬКОЕ ЧУДО</p>
+        <h2>Домик выведения</h2>
+        <p class="modal-copy">Выбери двух жителей. Их музыкальные характеры подарят острову нового друга.</p>
+        <div id="breed-controls" class="breed-controls">
+          <label>Первый житель<select id="parent-a"></select></label>
+          <label>Второй житель<select id="parent-b"></select></label>
+          <button id="start-breed-btn" class="primary-button wide-button">🥚 Начать выведение</button>
+        </div>
+        <div id="egg-state" class="egg-state" hidden>
+          <div class="big-egg">🥚</div>
+          <h3 id="egg-title">Яйцо согревается...</h3>
+          <p id="egg-timer">Осталось немного времени</p>
+          <button id="hatch-btn" class="primary-button wide-button" hidden>✨ Вылупить яйцо</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
