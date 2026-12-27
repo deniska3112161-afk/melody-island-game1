@@ -45,8 +45,6 @@ export class IslandWorld {
   constructor(container: HTMLElement, onSelect: (id: string) => void) {
     this.container = container;
     this.onSelect = onSelect;
-    container.innerHTML = '';
-
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: false,
@@ -541,6 +539,6 @@ export class IslandWorld {
     this.renderer.domElement.removeEventListener('pointerdown', this.handlePointerDown);
     this.renderer.domElement.removeEventListener('pointerup', this.handlePointerUp);
     this.renderer.dispose();
-    this.container.innerHTML = '';
+    this.container.removeChild(this.renderer.domElement);
   }
 }
